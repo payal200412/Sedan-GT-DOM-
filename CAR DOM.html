@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sedan GT - Color Switcher</title>
+    <style>
+        .circleBox {
+            border-radius: 50%;
+            height: 20px;
+            width: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .circleBox.active {
+            border-color: #212529;
+            transform: scale(1.15);
+        }
+        .silver { background-color: #adb5bd; }
+        .red { background-color: #dc3545; }
+        .blue { background-color: #0d6efd; }
+    </style>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card shadow-sm" style="width: 18rem;">
+            <img src=".\SILVER CAR.webp" class="card-img-top" alt="Sedan GT" id="imgID">
+            <div class="card-body">
+                <p><span class="badge text-bg-secondary" id="badgeColor">SILVER</span></p>
+                <h5 class="card-title">Sedan GT 2026</h5>
+                <p class="card-text">Pick your favorite color to see the sedan transform instantly.</p>
+                <div class="mb-3">
+                    <p class="mb-2">Pick a color :</p>
+                    <div class="d-flex">
+                        <div class="silver circleBox active" data-img=".\SILVER CAR.webp" data-label="SILVER" data-badge="text-bg-secondary" data-btn="btn-secondary"></div>
+                        <div class="red circleBox" data-img=".\RED CAR.webp" data-label="RED" data-badge="text-bg-danger" data-btn="btn-danger"></div>
+                        <div class="blue circleBox" data-img=".\BLUE CAR.webp" data-label="BLUE" data-badge="text-bg-primary" data-btn="btn-primary"></div>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-secondary w-100" id="btnCart">Add To Cart</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const img = document.getElementById("imgID");
+        const badge = document.getElementById("badgeColor");
+        const btn = document.getElementById("btnCart");
+        const swatches = document.querySelectorAll(".circleBox");
+
+        swatches.forEach((box) => {
+            box.addEventListener("click", () => {
+                img.src = box.dataset.img;
+                badge.textContent = box.dataset.label;
+                badge.className = `badge ${box.dataset.badge}`;
+                btn.className = `btn w-100 ${box.dataset.btn}`;
+
+                swatches.forEach((s) => s.classList.remove("active"));
+                box.classList.add("active");
+            });
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
